@@ -1,1 +1,5 @@
-# No env variables required at the moment.
+node_modules
+.vercel
+.env
+.env.local
+.DS_Store

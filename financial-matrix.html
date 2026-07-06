@@ -1,17 +1,10 @@
-<!doctype html>
-<html><head>
-<meta charset="utf-8"><title>Price Extractor</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/assets/css/theme.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<script src="/assets/js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-</head><body>
-<main class="container fade-in" id="app"></main>
-<div class="drawer" id="drawer">
-  <button class="icon-btn close" id="closeDrawer">x</button>
-  <div id="drawerBody"></div>
-</div>
-<script type="module" src="/assets/js/price-extractor.js"></script>
-</body></html>
+export function initTheme(){
+  const saved = localStorage.getItem("odt_theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+}
+export function toggleTheme(){
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("odt_theme", next);
+}
